@@ -1,47 +1,86 @@
-<nav class="bg-white shadow-sm border-b">
+<nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between h-14 items-center">
-      <div class="flex items-center space-x-8">
-        <a href="/" class="text-xl font-bold text-indigo-600">Help-Log</a>
-        <div class="hidden md:flex space-x-1">
-          <a href="/" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50 transition">Dashboard</a>
-          <a href="/products" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50 transition">Products</a>
-          <a href="/logs/audit" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50 transition">Audit Log</a>
-          <a href="/logs/system" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50 transition">System Log</a>
-          <a href="/logs/wal" class="px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50 transition">WAL Log</a>
+    <div class="flex items-center justify-between h-14">
+
+      {{-- Logo & Nav links --}}
+      <div class="flex items-center">
+        <a href="/" class="flex items-center gap-2.5 mr-6">
+          <div class="flex items-center justify-center size-8 rounded-lg bg-brand-blue text-white font-bold text-base flex-shrink-0">H</div>
+          <div class="hidden sm:flex flex-col leading-none">
+            <span class="text-sm font-bold text-brand-blue tracking-tight">Help-Log</span>
+            <span class="text-[10px] text-slate-400 font-medium">WAL · ARIES Demo</span>
+          </div>
+        </a>
+        <div id="main-nav" class="hidden md:flex items-center gap-0.5">
+          <a href="/" class="nav-link px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+            <span class="material-symbols-outlined text-[16px] mr-1 align-middle" style="font-size:16px;">dashboard</span>Dashboard
+          </a>
+          <a href="/products" class="nav-link px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+            <span class="material-symbols-outlined text-[16px] mr-1 align-middle" style="font-size:16px;">inventory_2</span>Products
+          </a>
+          <a href="/logs/audit" class="nav-link px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+            <span class="material-symbols-outlined text-[16px] mr-1 align-middle" style="font-size:16px;">manage_search</span>Audit Log
+          </a>
+          <a href="/logs/system" class="nav-link px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+            <span class="material-symbols-outlined text-[16px] mr-1 align-middle" style="font-size:16px;">terminal</span>System Log
+          </a>
+          <a href="/logs/wal" class="nav-link px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+            <span class="material-symbols-outlined text-[16px] mr-1 align-middle" style="font-size:16px;">storage</span>WAL Log
+          </a>
         </div>
       </div>
+
+      {{-- Right side --}}
       <div class="flex items-center gap-2">
         <a href="/debug/simulate-error"
-          title="Giả lập lỗi 500 để xem trang lỗi và Correlation ID"
-          class="hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-red-50 text-red-600 border border-red-200 rounded-lg hover:bg-red-100 transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-          </svg>
+          title="Giả lập lỗi 500 để xem Correlation ID"
+          class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors">
+          <span class="material-symbols-outlined" style="font-size:14px;">warning</span>
           Giả lập lỗi
         </a>
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors">
+          <span class="material-symbols-outlined">menu</span>
         </button>
       </div>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden md:hidden border-t bg-white">
-    <div class="px-4 py-3 space-y-1">
-      <a href="/" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50">Dashboard</a>
-      <a href="/products" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50">Products</a>
-      <a href="/logs/audit" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50">Audit Log</a>
-      <a href="/logs/system" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50">System Log</a>
-      <a href="/logs/wal" class="block px-3 py-2 text-sm font-medium text-gray-700 hover:text-indigo-600 rounded-md hover:bg-gray-50">WAL Log</a>
-      <a href="/debug/simulate-error" class="block px-3 py-2 text-sm font-medium text-red-600 rounded-md hover:bg-red-50">⚠ Giả lập lỗi</a>
+
+  {{-- Mobile menu --}}
+  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white">
+    <div class="px-4 py-3 space-y-0.5">
+      <a href="/" class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+        <span class="material-symbols-outlined" style="font-size:16px;">dashboard</span>Dashboard
+      </a>
+      <a href="/products" class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+        <span class="material-symbols-outlined" style="font-size:16px;">inventory_2</span>Products
+      </a>
+      <a href="/logs/audit" class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+        <span class="material-symbols-outlined" style="font-size:16px;">manage_search</span>Audit Log
+      </a>
+      <a href="/logs/system" class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+        <span class="material-symbols-outlined" style="font-size:16px;">terminal</span>System Log
+      </a>
+      <a href="/logs/wal" class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-700 hover:text-brand-blue hover:bg-brand-blue/5 rounded-lg transition-colors">
+        <span class="material-symbols-outlined" style="font-size:16px;">storage</span>WAL Log
+      </a>
+      <a href="/debug/simulate-error" class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg transition-colors">
+        <span class="material-symbols-outlined" style="font-size:16px;">warning</span>Giả lập lỗi
+      </a>
     </div>
   </div>
+
   <script>
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.toggle('hidden')
-    })
+    document.getElementById('mobile-menu-btn').addEventListener('click', function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    // Active nav highlight
+    var path = window.location.pathname;
+    document.querySelectorAll('#main-nav .nav-link').forEach(function(a) {
+      var href = a.getAttribute('href');
+      if (href === '/' ? path === '/' : path === href || path.startsWith(href + '/')) {
+        a.classList.add('text-brand-blue', 'bg-brand-blue/5', 'font-semibold');
+        a.classList.remove('text-slate-600');
+      }
+    });
   </script>
 </nav>

@@ -1,55 +1,86 @@
 @component('layouts/main', { title: 'Thêm sản phẩm' })
   <div class="max-w-2xl mx-auto">
-    <div class="flex items-center justify-between mb-6">
-      <h1 class="text-2xl font-bold text-gray-900">Thêm sản phẩm mới</h1>
-      <a href="/products" class="text-sm text-gray-500 hover:text-gray-700">&larr; Quay lại</a>
+
+    {{-- Breadcrumb --}}
+    <div class="flex items-center gap-2 text-sm text-slate-500 mb-6">
+      <a href="/products" class="hover:text-primary-600 transition-colors">Sản phẩm</a>
+      <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+      <span class="text-slate-900 font-medium">Thêm mới</span>
     </div>
 
-    <form method="POST" action="/products" class="bg-white rounded-xl shadow-sm border p-6 space-y-5">
-      <div>
-        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Tên sản phẩm *</label>
-        <input type="text" id="name" name="name" required maxlength="255"
-          class="w-full px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-          placeholder="Nhập tên sản phẩm">
+    <form method="POST" action="/products"
+      class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+
+      {{-- Card Header --}}
+      <div class="px-6 py-5 border-b border-slate-100">
+        <h1 class="text-lg font-semibold text-brand-blue">Thêm sản phẩm mới</h1>
+        <p class="text-sm text-slate-400 mt-0.5">Nhập đầy đủ thông tin sản phẩm bên dưới</p>
       </div>
 
-      <div>
-        <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Mô tả</label>
-        <textarea id="description" name="description" rows="4"
-          class="w-full px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-          placeholder="Nhập mô tả sản phẩm"></textarea>
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
+      {{-- Form Fields --}}
+      <div class="px-6 py-6 space-y-5">
         <div>
-          <label for="price" class="block text-sm font-medium text-gray-700 mb-1">Giá (VNĐ) *</label>
-          <input type="number" id="price" name="price" required min="0" step="0.01"
-            class="w-full px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-            placeholder="0">
+          <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Tên sản phẩm <span class="text-red-500">*</span>
+          </label>
+          <input type="text" id="name" name="name" required maxlength="255"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition placeholder:text-slate-400"
+            placeholder="Nhập tên sản phẩm...">
         </div>
+
         <div>
-          <label for="quantity" class="block text-sm font-medium text-gray-700 mb-1">Số lượng *</label>
-          <input type="number" id="quantity" name="quantity" required min="0" step="1"
-            class="w-full px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-            placeholder="0">
+          <label for="description" class="block text-sm font-semibold text-slate-700 mb-1.5">Mô tả</label>
+          <textarea id="description" name="description" rows="4"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition placeholder:text-slate-400 resize-none"
+            placeholder="Nhập mô tả sản phẩm..."></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="price" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Giá (VNĐ) <span class="text-red-500">*</span>
+            </label>
+            <input type="number" id="price" name="price" required min="0" step="0.01"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition"
+              placeholder="0">
+          </div>
+          <div>
+            <label for="quantity" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Số lượng <span class="text-red-500">*</span>
+            </label>
+            <input type="number" id="quantity" name="quantity" required min="0" step="1"
+              class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition"
+              placeholder="0">
+          </div>
+        </div>
+
+        <div>
+          <label for="status" class="block text-sm font-semibold text-slate-700 mb-1.5">Trạng thái</label>
+          <select id="status" name="status"
+            class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition bg-white text-slate-700">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
         </div>
       </div>
 
-      <div>
-        <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
-        <select id="status" name="status"
-          class="w-full px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-          <option value="active">Active</option>
-          <option value="inactive">Inactive</option>
-        </select>
-      </div>
-
-      <div class="flex justify-end space-x-3 pt-4 border-t">
-        <a href="/products" class="px-4 py-2 text-sm border rounded-lg hover:bg-gray-50">Hủy</a>
-        <button type="submit" class="px-6 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition">
+      {{-- Card Footer --}}
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+        <a href="/products"
+          class="px-4 py-2 text-sm font-medium text-slate-600 border border-slate-300 rounded-lg hover:bg-white transition-colors">
+          Hủy
+        </a>
+        <button type="submit"
+          class="inline-flex items-center gap-2 px-5 py-2 bg-primary-600 text-white text-sm font-semibold rounded-lg hover:bg-primary-700 active:bg-primary-800 transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
           Tạo sản phẩm
         </button>
       </div>
     </form>
+
   </div>
 @end

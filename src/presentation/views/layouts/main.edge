@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Help-Log — {{ title || 'Dashboard' }}</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    [x-cloak] { display: none !important; }
-  </style>
+  <title>{{ title || 'Dashboard' }} — Help-Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
 </head>
-<body class="bg-gray-50 min-h-screen">
+<body class="bg-background-light min-h-screen font-display">
   @include('partials/navbar')
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -17,8 +18,10 @@
     {{{ await $slots.main() }}}
   </main>
 
-  <footer class="border-t mt-12 py-6 text-center text-sm text-gray-400">
-    Help-Log &copy; 2026 — WAL/ARIES Recovery Demo
+  <footer class="border-t border-slate-200 mt-16 py-5 text-center text-xs text-slate-400">
+    <span class="font-semibold text-brand-blue">Help-Log</span> &copy; 2026
+    <span class="mx-2 text-slate-300">·</span>
+    WAL / ARIES Recovery Demo
   </footer>
 </body>
 </html>
