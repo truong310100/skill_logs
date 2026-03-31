@@ -1,0 +1,80 @@
+@component('layouts/main', { title: 'Products' })
+  <div class="space-y-6">
+    {{-- Header --}}
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Sản phẩm</h1>
+        <p class="text-sm text-gray-500 mt-1">Tổng: {{ total }} sản phẩm</p>
+      </div>
+      <a href="/products/create" class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition">
+        + Thêm sản phẩm
+      </a>
+    </div>
+
+    {{-- Search & Filter --}}
+    <form method="GET" action="/products" class="flex flex-col sm:flex-row gap-3">
+      <input type="text" name="search" value="{{ search || '' }}" placeholder="Tìm theo tên..."
+        class="flex-1 px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+      <select name="status" class="px-4 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-indigo-500">
+        <option value="">Tất cả trạng thái</option>
+        <option value="active" {{ status === 'active' ? 'selected' : '' }}>Active</option>
+        <option value="inactive" {{ status === 'inactive' ? 'selected' : '' }}>Inactive</option>
+      </select>
+      <button type="submit" class="px-4 py-2 bg-gray-800 text-white text-sm rounded-lg hover:bg-gray-900 transition">
+        Tìm kiếm
+      </button>
+    </form>
+
+    {{-- Table --}}
+    <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">ID</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Tên</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Giá</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Số lượng</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Trạng thái</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Ngày tạo</th>
+              <th class="px-6 py-3 text-right font-medium text-gray-500">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            @each(product in products)
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 font-mono text-gray-600">{{ product.id }}</td>
+                <td class="px-6 py-3 font-medium text-gray-900">
+                  <a href="/products/{{ product.id }}" class="hover:text-indigo-600">{{ product.name }}</a>
+                </td>
+                <td class="px-6 py-3 text-gray-600">{{ Number(product.price).toLocaleString('vi-VN') }}đ</td>
+                <td class="px-6 py-3 text-gray-600">{{ product.quantity }}</td>
+                <td class="px-6 py-3">
+                  @if(product.status === 'active')
+                    <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-700 rounded-full">Active</span>
+                  @else
+                    <span class="px-2 py-1 text-xs font-medium bg-gray-100 text-gray-600 rounded-full">Inactive</span>
+                  @end
+                </td>
+                <td class="px-6 py-3 text-gray-500">{{ formatDate(product.createdAt) }}</td>
+                <td class="px-6 py-3 text-right space-x-2">
+                  <a href="/products/{{ product.id }}/edit" class="text-blue-600 hover:text-blue-800">Sửa</a>
+                  <form method="POST" action="/products/{{ product.id }}?_method=DELETE" class="inline"
+                    onsubmit="return confirm('Bạn chắc chắn muốn xóa?')">
+                    <button type="submit" class="text-red-600 hover:text-red-800">Xóa</button>
+                  </form>
+                </td>
+              </tr>
+            @else
+              <tr>
+                <td colspan="7" class="px-6 py-8 text-center text-gray-400">Không có sản phẩm nào</td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    @include('partials/pagination')
+  </div>
+@end

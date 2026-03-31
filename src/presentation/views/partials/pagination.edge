@@ -1,0 +1,24 @@
+@if(pagination && pagination.totalPages > 1)
+  <nav class="flex flex-col sm:flex-row items-center justify-between mt-6 gap-3">
+    <div class="text-sm text-gray-500">
+      Trang {{ pagination.currentPage }} / {{ pagination.totalPages }}
+    </div>
+    <div class="flex flex-wrap justify-center gap-1">
+      @if(pagination.hasPrev)
+        <a href="{{ pagination.prevUrl }}" class="px-3 py-1 text-sm bg-white border rounded hover:bg-gray-50 transition">← Trước</a>
+      @end
+
+      @each(p in pagination.pages)
+        @if(p.active)
+          <span class="px-3 py-1 text-sm bg-indigo-600 text-white rounded">{{ p.number }}</span>
+        @else
+          <a href="{{ p.url }}" class="px-3 py-1 text-sm bg-white border rounded hover:bg-gray-50 transition">{{ p.number }}</a>
+        @end
+      @end
+
+      @if(pagination.hasNext)
+        <a href="{{ pagination.nextUrl }}" class="px-3 py-1 text-sm bg-white border rounded hover:bg-gray-50 transition">Sau →</a>
+      @end
+    </div>
+  </nav>
+@end

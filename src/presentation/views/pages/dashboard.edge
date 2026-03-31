@@ -1,0 +1,95 @@
+@component('layouts/main', { title: 'Dashboard' })
+  <div class="space-y-8">
+    {{-- Stats Cards --}}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl shadow-sm border p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Tổng sản phẩm</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">{{ totalProducts }}</p>
+          </div>
+          <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+        </div>
+        <a href="/products" class="mt-4 inline-block text-sm text-indigo-600 hover:text-indigo-800">Xem danh sách &rarr;</a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Thay đổi hôm nay</p>
+            <p class="text-3xl font-bold text-gray-900 mt-1">{{ todayChanges }}</p>
+          </div>
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+        </div>
+        <a href="/logs/audit" class="mt-4 inline-block text-sm text-green-600 hover:text-green-800">Xem audit log &rarr;</a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-500">WAL Pending</p>
+            <p class="text-3xl font-bold {{ pendingWal > 0 ? 'text-red-600' : 'text-gray-900' }} mt-1">{{ pendingWal }}</p>
+          </div>
+          <div class="w-12 h-12 {{ pendingWal > 0 ? 'bg-red-100' : 'bg-yellow-100' }} rounded-lg flex items-center justify-center">
+            <svg class="w-6 h-6 {{ pendingWal > 0 ? 'text-red-600' : 'text-yellow-600' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+            </svg>
+          </div>
+        </div>
+        <a href="/logs/wal" class="mt-4 inline-block text-sm text-yellow-600 hover:text-yellow-800">Xem WAL log &rarr;</a>
+      </div>
+    </div>
+
+    {{-- Recent Audit Logs --}}
+    <div class="bg-white rounded-xl shadow-sm border">
+      <div class="px-6 py-4 border-b flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-gray-900">Thay đổi gần đây</h2>
+        <a href="/logs/audit" class="text-sm text-indigo-600 hover:text-indigo-800">Xem tất cả &rarr;</a>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Thời gian</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Entity</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Action</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Performed By</th>
+              <th class="px-6 py-3 text-left font-medium text-gray-500">Correlation ID</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            @each(log in recentAudits)
+              <tr class="hover:bg-gray-50">
+                <td class="px-6 py-3 text-gray-600">{{ formatDate(log.createdAt) }}</td>
+                <td class="px-6 py-3">{{ log.entity_name }} #{{ log.entity_id }}</td>
+                <td class="px-6 py-3">
+                  @if(log.action === 'CREATE')
+                    <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-700 rounded-full">CREATE</span>
+                  @elseif(log.action === 'UPDATE')
+                    <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded-full">UPDATE</span>
+                  @elseif(log.action === 'DELETE')
+                    <span class="px-2 py-1 text-xs font-medium bg-red-100 text-red-700 rounded-full">DELETE</span>
+                  @end
+                </td>
+                <td class="px-6 py-3 text-gray-600">{{ log.performed_by || 'system' }}</td>
+                <td class="px-6 py-3 text-xs text-gray-400 font-mono">{{ log.correlation_id || '-' }}</td>
+              </tr>
+            @else
+              <tr>
+                <td colspan="5" class="px-6 py-8 text-center text-gray-400">Chưa có thay đổi nào</td>
+              </tr>
+            @end
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+@end

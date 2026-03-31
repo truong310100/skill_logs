@@ -1,0 +1,1 @@
+{"watch":["src","server.js"],"ext":"js,edge","ignore":["logs/","node_modules/"],"delay":300}
